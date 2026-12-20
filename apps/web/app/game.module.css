@@ -2575,3 +2575,387 @@
         white-space: normal;
     }
 }
+
+/* ---------- Full-Viewport Lock (No Scroll Up/Down/Left/Right) ---------- */
+.root {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    max-width: 100%;
+    max-height: 100dvh;
+    padding: clamp(8px, 1.1vh, 12px) clamp(10px, 1.2vw, 18px);
+    box-sizing: border-box;
+    overflow: hidden;
+    overscroll-behavior: none;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+}
+
+.container {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow: hidden;
+}
+
+.topBar,
+.ticker,
+.infoBanner,
+.errorBanner {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.topBar {
+    padding: 6px 12px;
+}
+
+.ticker {
+    padding: 5px 12px;
+}
+
+/* ขยายโต๊ะสักหลาดให้เต็มพื้นที่จอที่เหลือทั้งหมด */
+.tableStage {
+    flex: 1 1 0%;
+    min-height: 0;
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    overflow: hidden;
+}
+
+.tableFelt,
+.tableFeltSix {
+    flex: 1 1 0%;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+    margin: 0;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+    border-radius: clamp(46px, 7.5vw, 132px);
+    padding: clamp(134px, 19vh, 174px) clamp(18px, 2vw, 32px) clamp(8px, 1.4vh, 16px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.opponentsLayer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.opponentsLayer>* {
+    pointer-events: auto;
+}
+
+/* พิกัดที่นั่งแบบยืดหยุ่นตามความสูงจอ (ไม่ทับกันและไม่ตกขอบ) */
+.posTop {
+    top: clamp(14px, 2vh, 22px);
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+}
+
+.posTopLeft {
+    top: clamp(14px, 2vh, 22px);
+    bottom: auto;
+    left: 26%;
+    right: auto;
+    transform: translateX(-50%);
+}
+
+.posTopRight {
+    top: clamp(14px, 2vh, 22px);
+    bottom: auto;
+    left: 74%;
+    right: auto;
+    transform: translateX(-50%);
+}
+
+.posMidLeft {
+    top: 43%;
+    bottom: auto;
+    left: clamp(20px, 2.8vw, 48px);
+    right: auto;
+    transform: translateY(-50%);
+}
+
+.posMidRight {
+    top: 43%;
+    bottom: auto;
+    left: auto;
+    right: clamp(20px, 2.8vw, 48px);
+    transform: translateY(-50%);
+}
+
+.posUpperLeft {
+    top: 20%;
+    bottom: auto;
+    left: clamp(22px, 3vw, 52px);
+    right: auto;
+    transform: none;
+}
+
+.posUpperRight {
+    top: 20%;
+    bottom: auto;
+    left: auto;
+    right: clamp(22px, 3vw, 52px);
+    transform: none;
+}
+
+.posLowerLeft {
+    top: 50%;
+    bottom: auto;
+    left: clamp(22px, 3vw, 52px);
+    right: auto;
+    transform: none;
+}
+
+.posLowerRight {
+    top: 50%;
+    bottom: auto;
+    left: auto;
+    right: clamp(22px, 3vw, 52px);
+    transform: none;
+}
+
+/* พื้นที่กลางโต๊ะจัดกึ่งกลางระหว่างคู่แข่งกับมือเรา */
+.tableCenterSlot {
+    flex: 1 1 0%;
+    min-height: 0;
+    min-width: 0;
+    width: 100%;
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(6px, 1.1vh, 12px);
+}
+
+.tableCenterWithSides {
+    width: 100%;
+    max-width: min(640px, calc(100% - 420px));
+}
+
+/* โซนไพ่บนมือด้านล่างไม่ดันขอบจอ */
+.myZone {
+    flex-shrink: 0;
+    width: 100%;
+    margin: clamp(4px, 0.8vh, 10px) 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 6;
+}
+
+.myTopRow {
+    position: relative;
+    z-index: 8;
+    margin-bottom: clamp(10px, 1.8vh, 20px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: nowrap;
+}
+
+.handArc {
+    max-width: 100%;
+    padding-bottom: 4px;
+    overflow: visible;
+}
+
+/* หน้าสรุปผลจบเกม (เลื่อนได้เฉพาะในกรอบการ์ดถ้าจอเตี้ย) */
+.gameoverCard {
+    margin: auto;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+}
+
+/* หน้าล็อบบี้และห้องรอล็อกเต็มจอเช่นเดียวกันบนคอม */
+.lobbyRoot {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+    padding: clamp(16px, 2.5vh, 32px) clamp(16px, 2.5vw, 32px);
+}
+
+/* ลิ้นชักประวัติการเล่นให้เลื่อนเฉพาะด้านใน */
+.drawerBackdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+}
+
+/* ย่อสัดส่วนอัตโนมัติบนจอโน้ตบุ๊กที่ความสูงไม่มาก (เช่น 1366x768 หรือ 1536x864) */
+@media (max-height: 820px) and (min-width: 861px) {
+
+    .tableFelt,
+    .tableFeltSix {
+        padding-top: 124px;
+        padding-bottom: 6px;
+    }
+
+    .posTop,
+    .posTopLeft,
+    .posTopRight {
+        top: 10px;
+        transform-origin: top center;
+        transform: translateX(-50%) scale(0.84);
+    }
+
+    .posMidLeft {
+        transform-origin: left center;
+        transform: translateY(-50%) scale(0.84);
+    }
+
+    .posMidRight {
+        transform-origin: right center;
+        transform: translateY(-50%) scale(0.84);
+    }
+
+    .posUpperLeft,
+    .posLowerLeft {
+        transform-origin: top left;
+        transform: scale(0.8);
+    }
+
+    .posUpperRight,
+    .posLowerRight {
+        transform-origin: top right;
+        transform: scale(0.8);
+    }
+
+    .posUpperLeft,
+    .posUpperRight {
+        top: 18%;
+    }
+
+    .posLowerLeft,
+    .posLowerRight {
+        top: 49%;
+    }
+
+    .revealLayout,
+    .cardStage,
+    .claimPanel {
+        transform-origin: center center;
+        transform: scale(0.88);
+    }
+
+    .myTopRow {
+        margin-bottom: 6px;
+        transform-origin: center bottom;
+        transform: scale(0.92);
+    }
+
+    .handArc {
+        transform-origin: center bottom;
+        transform: scale(0.84);
+    }
+}
+
+/* จอเตี้ยมากระดับ ~700px */
+@media (max-height: 700px) and (min-width: 861px) {
+
+    .tableFelt,
+    .tableFeltSix {
+        padding-top: 106px;
+    }
+
+    .revealLayout,
+    .cardStage,
+    .claimPanel {
+        transform: scale(0.78);
+    }
+
+    .handArc {
+        transform: scale(0.76);
+    }
+}
+
+/* มือถือ / หน้าจอแคบมาก ให้เลื่อนแนวตั้งได้ตามปกติเพื่อไม่ให้ปุ่มตกจอ */
+@media (max-width: 900px),
+(max-height: 620px) {
+    .lobbyRoot {
+        overflow-y: auto;
+        overflow-x: hidden;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 860px) {
+    .root {
+        overflow-y: auto;
+        overflow-x: hidden;
+        justify-content: flex-start;
+    }
+
+    .container {
+        height: auto;
+        overflow: visible;
+    }
+
+    .tableStage,
+    .tableFelt,
+    .tableFeltSix {
+        flex: none;
+        height: auto;
+        overflow: visible;
+        border-radius: 36px;
+        padding: 20px 14px;
+    }
+
+    .opponentsLayer {
+        position: static;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px 14px;
+        pointer-events: auto;
+    }
+
+    .posTop,
+    .posTopLeft,
+    .posTopRight,
+    .posMidLeft,
+    .posMidRight,
+    .posUpperLeft,
+    .posUpperRight,
+    .posLowerLeft,
+    .posLowerRight {
+        position: static;
+        transform: none;
+    }
+
+    .tableCenterWithSides {
+        max-width: 100%;
+    }
+}
