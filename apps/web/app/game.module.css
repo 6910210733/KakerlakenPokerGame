@@ -1,0 +1,2577 @@
+.root {
+    min-height: 100vh;
+    width: 100%;
+    box-sizing: border-box;
+    background:
+        radial-gradient(ellipse at 50% 34%, #3c2618 0%, #21130b 58%, #0f0805 100%);
+    color: #f8fafc;
+    font-family: 'Leelawadee UI', 'Noto Sans Thai', 'Segoe UI', Tahoma, sans-serif;
+    padding: 10px 14px 20px;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+    box-sizing: border-box;
+}
+
+.container {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* ---------- Top Bar ---------- */
+.topBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: rgba(20, 12, 7, 0.82);
+    border: 1px solid rgba(217, 155, 82, 0.3);
+    border-radius: 12px;
+    padding: 7px 14px;
+}
+
+.topBarGroup {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.gameLogo {
+    font-weight: 800;
+    font-size: 1rem;
+    color: #f7dba0;
+}
+
+.pill {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #f1f5f9;
+    font-size: 0.77rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.pillWarn {
+    background: rgba(244, 63, 94, 0.2);
+    border-color: rgba(251, 113, 133, 0.45);
+    color: #fecdd3;
+}
+
+.topBtn {
+    background: rgba(240, 222, 186, 0.12);
+    color: #f7ebd1;
+    border: 1px solid rgba(217, 179, 114, 0.35);
+    border-radius: 8px;
+    padding: 5px 11px;
+    font-size: 0.79rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s ease;
+}
+
+.topBtn:hover {
+    background: rgba(240, 222, 186, 0.25);
+}
+
+.ticker {
+    display: flex;
+    align-items: center;
+    background: rgba(16, 10, 7, 0.62);
+    border: 1px solid rgba(217, 179, 114, 0.16);
+    border-radius: 9px;
+    padding: 5px 12px;
+    font-size: 0.82rem;
+    color: #e9dec7;
+}
+
+.tickerText {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ---------- Oval Poker Table ---------- */
+.tableStage {
+    position: relative;
+    width: 100%;
+    padding-top: 4px;
+}
+
+.tableFelt {
+    position: relative;
+    width: 100%;
+    min-height: 540px;
+    border-radius: 260px / 180px;
+    background:
+        radial-gradient(ellipse at 50% 42%, #1d7c54 0%, #11583c 58%, #093524 100%);
+    border: 18px solid #593118;
+    box-shadow:
+        inset 0 0 0 2px #915830,
+        inset 0 10px 64px rgba(0, 0, 0, 0.56),
+        inset 0 0 90px rgba(0, 0, 0, 0.42),
+        0 0 0 2px #2f180b,
+        0 24px 52px rgba(0, 0, 0, 0.72);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: visible;
+}
+
+.tableFeltSix {
+    min-height: 580px;
+}
+
+/* เส้นขอบเย็บบนโต๊ะสักหลาด */
+.tableFelt::before {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    border-radius: 245px / 165px;
+    border: 1.5px solid rgba(242, 206, 134, 0.2);
+    pointer-events: none;
+}
+
+/* ---------- Opponents Positioned Directly on Felt ---------- */
+.opponentsLayer {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.seat {
+    pointer-events: auto;
+    position: absolute;
+    background: transparent;
+    border: 2px dashed transparent;
+    border-radius: 16px;
+    padding: 6px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    cursor: default;
+    font-family: inherit;
+    transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+}
+
+.seat:disabled {
+    opacity: 1;
+}
+
+/* จัดตำแหน่งรอบโต๊ะสักหลาด */
+.posTop {
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.posTopLeft {
+    top: 18px;
+    left: 29%;
+    transform: translateX(-50%);
+}
+
+.posTopRight {
+    top: 18px;
+    left: 71%;
+    transform: translateX(-50%);
+}
+
+.posMidLeft {
+    top: 196px;
+    left: 20px;
+    transform: translateY(-50%);
+}
+
+.posMidRight {
+    top: 196px;
+    right: 20px;
+    transform: translateY(-50%);
+}
+
+.posUpperLeft {
+    top: 112px;
+    left: 22px;
+}
+
+.posUpperRight {
+    top: 112px;
+    right: 22px;
+}
+
+.posLowerLeft {
+    top: 256px;
+    left: 22px;
+}
+
+.posLowerRight {
+    top: 256px;
+    right: 22px;
+}
+
+.seatSelectable {
+    cursor: pointer;
+    border-color: #fbbf24;
+    background: rgba(251, 191, 36, 0.12);
+    animation: pulseTarget 1.4s infinite ease-in-out;
+}
+
+.seatSelectable:hover {
+    border-style: solid;
+    background: rgba(251, 191, 36, 0.22);
+}
+
+.seatSelected {
+    cursor: pointer;
+    border-style: solid;
+    border-color: #fde68a;
+    background: rgba(251, 191, 36, 0.28);
+    box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.45);
+    animation: none;
+}
+
+.seatTurn {
+    background: rgba(251, 191, 36, 0.14);
+    border-color: rgba(251, 191, 36, 0.65);
+    border-style: solid;
+}
+
+.seatSender {
+    background: rgba(56, 189, 248, 0.12);
+    border-color: rgba(125, 211, 252, 0.55);
+    border-style: solid;
+}
+
+.seatDanger {
+    filter: drop-shadow(0 0 8px rgba(244, 63, 94, 0.6));
+}
+
+.seatExcluded {
+    opacity: 0.4 !important;
+    filter: grayscale(0.45);
+}
+
+@keyframes pulseTarget {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.55);
+    }
+
+    50% {
+        box-shadow: 0 0 0 7px rgba(251, 191, 36, 0.08);
+    }
+}
+
+/* ป้ายชื่อไม้/กระดาษไข */
+.namePlaque {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(180deg, #ecd8b2 0%, #cfb488 100%);
+    color: #241911;
+    border: 1.5px solid #725534;
+    border-radius: 7px;
+    padding: 3px 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    transform: rotate(-1.5deg);
+}
+
+.plaqueName {
+    font-size: 0.88rem;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.plaqueTag {
+    font-size: 0.64rem;
+    font-weight: 900;
+    padding: 1.5px 6px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.tagTarget {
+    background: #f59e0b;
+    color: #1c130a;
+}
+
+.tagTurn {
+    background: #7c2d12;
+    color: #fef3c7;
+}
+
+.tagSender {
+    background: #0369a1;
+    color: #e0f2fe;
+}
+
+.tagSeen {
+    background: #475569;
+    color: #e2e8f0;
+}
+
+.opponentCardsRow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+
+/* กองไพ่คว่ำหน้าจริงแบบซ้อนหนา */
+.deckWrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.deckStack {
+    position: relative;
+    width: 62px;
+    height: 82px;
+}
+
+.deckLayer {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+}
+
+.deckCountChip {
+    position: absolute;
+    bottom: -6px;
+    right: -8px;
+    background: linear-gradient(180deg, #271d17 0%, #150f0c 100%);
+    color: #f7ebd1;
+    border: 1.5px solid #d4b278;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 900;
+    padding: 2px 6px;
+    line-height: 1;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* กองไพ่หงายหน้าตักบอท (วางเหลื่อมกันเหมือนจริง) */
+.oppFaceUpFan {
+    display: flex;
+    align-items: center;
+    min-height: 76px;
+}
+
+.oppFaceUpCard {
+    transition: transform 0.16s ease, margin 0.16s ease;
+}
+
+.oppFaceUpCard:not(:first-child) {
+    margin-left: -14px;
+}
+
+.oppFaceUpFan:hover .oppFaceUpCard:not(:first-child) {
+    margin-left: -2px;
+}
+
+/* ---------- Center Felt Play Area ---------- */
+.tableCenterSlot {
+    position: relative;
+    z-index: 4;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 132px 48px 18px;
+    text-align: center;
+}
+
+.tableCenterWithSides {
+    padding: 126px 210px 18px;
+}
+
+/* เฉลยแบบภาพต้นแบบ: การ์ดจริงซ้าย + ป้ายไม้/กระดาษไขขวา */
+.revealLayout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.revealCardWrap {
+    transform: rotate(-1.5deg);
+    filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.58));
+}
+
+.revealPlaques {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    max-width: 300px;
+}
+
+.woodPlaque {
+    background: linear-gradient(180deg, #f2dfc0 0%, #d4b88d 100%);
+    border: 1.5px solid #755836;
+    border-radius: 8px;
+    padding: 6px 18px;
+    font-size: 1.32rem;
+    font-weight: 900;
+    box-shadow: 0 7px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    transform: rotate(-1deg);
+}
+
+.revealWin {
+    color: #165e32;
+}
+
+.revealLose {
+    color: #9b1c2c;
+}
+
+.notePlaque {
+    background: linear-gradient(180deg, #f7ebd3 0%, #e4cfa9 100%);
+    color: #241911;
+    border: 1.5px solid #8a6b45;
+    border-radius: 8px;
+    padding: 10px 14px;
+    text-align: left;
+    box-shadow: 0 7px 16px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    transform: rotate(0.8deg);
+}
+
+.notePlaqueText {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    font-weight: 600;
+}
+
+.woodBtn {
+    background: linear-gradient(180deg, #f2dfc0 0%, #caa976 100%);
+    color: #21160e;
+    border: 1.5px solid #6b4e2d;
+    border-radius: 999px;
+    padding: 9px 22px;
+    font-size: 0.95rem;
+    font-weight: 900;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.woodBtn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+}
+
+.woodBtn:disabled,
+.woodBtnDisabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Flow / Pass */
+.passFlowRow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(15, 28, 22, 0.65);
+    border: 1px solid rgba(242, 206, 134, 0.3);
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #f7ebd1;
+}
+
+.flowArrow {
+    color: #fbbf24;
+}
+
+.cardStage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.tableBackWrap {
+    transform: rotate(-3deg);
+    filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.55));
+}
+
+.centerPrompt {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: #f7e6c4;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.centerSub {
+    margin: 0;
+    font-size: 0.84rem;
+    color: #d6ede0;
+}
+
+.seenLine {
+    font-size: 0.75rem;
+    color: rgba(230, 244, 236, 0.8);
+    margin: 0;
+}
+
+/* Stepper */
+.stepper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.stepItem {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    background: rgba(15, 23, 18, 0.52);
+    color: rgba(247, 235, 209, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.stepActive {
+    background: #f5c96a;
+    color: #1e150b;
+    border-color: #fef3c7;
+}
+
+.stepDone {
+    background: rgba(52, 211, 153, 0.28);
+    color: #bbf7d0;
+    border-color: rgba(110, 231, 183, 0.5);
+}
+
+.stepArrow {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.8rem;
+}
+
+/* Claim Picker with REAL mini illustrated cards */
+.claimPanel {
+    background: rgba(9, 26, 19, 0.64);
+    border: 1.5px solid rgba(242, 206, 134, 0.34);
+    border-radius: 16px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    max-width: 680px;
+    width: 100%;
+}
+
+.quickTargets {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.quickTargetBtn {
+    background: rgba(240, 222, 186, 0.14);
+    color: #f7ebd1;
+    border: 1px solid rgba(240, 222, 186, 0.28);
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-size: 0.77rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.quickTargetBtnActive {
+    background: #e8c98a;
+    color: #1f140c;
+    border-color: #fef3c7;
+}
+
+.claimGrid {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: center;
+    gap: 10px 14px;
+}
+
+.claimCardBtn {
+    background: transparent;
+    border: none;
+    padding: 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.12s ease;
+}
+
+.claimCardBtn:hover {
+    transform: translateY(-4px);
+}
+
+.claimCardBtnActive {
+    transform: translateY(-6px) scale(1.04);
+}
+
+.claimMetaRow {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.truthTag,
+.bluffTag,
+.targetHintTag {
+    font-size: 0.62rem;
+    font-weight: 900;
+    padding: 1px 5px;
+    border-radius: 999px;
+}
+
+.truthTag {
+    background: rgba(16, 185, 129, 0.28);
+    color: #86efac;
+}
+
+.bluffTag {
+    background: rgba(244, 63, 94, 0.26);
+    color: #fecdd3;
+}
+
+.targetHintTag {
+    background: rgba(251, 191, 36, 0.28);
+    color: #fde68a;
+}
+
+.buttonRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    width: 100%;
+}
+
+.decisionBtn {
+    min-width: 132px;
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    border-radius: 14px;
+    padding: 9px 14px;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    box-shadow: 0 7px 16px rgba(0, 0, 0, 0.38);
+    transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.decisionBtn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.07);
+}
+
+.decisionTitle {
+    font-size: 0.96rem;
+    font-weight: 900;
+}
+
+.decisionSub {
+    font-size: 0.7rem;
+    font-weight: 700;
+    opacity: 0.92;
+}
+
+.btnBelieve {
+    background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+    color: #022c22;
+}
+
+.btnDoubt {
+    background: linear-gradient(180deg, #fb7185 0%, #be123c 100%);
+    color: #ffffff;
+}
+
+.btnPeek {
+    background: linear-gradient(180deg, #60a5fa 0%, #0369a1 100%);
+    color: #f0f9ff;
+}
+
+.primaryBtn,
+.secondaryBtn {
+    border: none;
+    border-radius: 999px;
+    padding: 11px 24px;
+    font-size: 0.96rem;
+    font-weight: 900;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.12s ease;
+}
+
+.primaryBtn:hover:not(:disabled),
+.secondaryBtn:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.primaryBtn {
+    background: linear-gradient(180deg, #f2dfc0 0%, #caa976 100%);
+    color: #21160e;
+    border: 1.5px solid #6b4e2d;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42);
+}
+
+.secondaryBtn {
+    background: rgba(51, 65, 85, 0.9);
+    color: #f8fafc;
+}
+
+/* ---------- Human Fanned Hand on Bottom Rim ---------- */
+.myZone {
+    position: relative;
+    z-index: 6;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px 18px;
+    margin-top: -18px;
+}
+
+.myTopRow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.myInfoPlaque {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(180deg, #ebd8b5 0%, #cba977 100%);
+    color: #241911;
+    border: 1.5px solid #6d5131;
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-size: 0.85rem;
+    font-weight: 900;
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.45);
+}
+
+.myFaceUpArea {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.myFaceUpFan {
+    display: flex;
+    align-items: center;
+}
+
+.emptyText {
+    font-size: 0.78rem;
+    color: #d7e8de;
+    opacity: 0.85;
+}
+
+/* ไพ่บนมือคลี่เป็นรูปพัดเหมือนถือจริง */
+.handArc {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-top: 24px;
+    padding-bottom: 10px;
+    min-height: 196px;
+}
+
+.handCardSlot {
+    position: relative;
+    transition: transform 0.16s ease, z-index 0s, margin 0.16s ease;
+}
+
+.handCardSlot:not(:first-child) {
+    margin-left: -10px;
+}
+
+.handCardSlotActive {
+    z-index: 30;
+}
+
+.handCardSlot:hover {
+    z-index: 40;
+}
+
+.handCardBtn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: block;
+    transition: transform 0.16s ease;
+}
+
+.handCardBtn:hover:not(:disabled) {
+    transform: translateY(-22px) scale(1.06);
+}
+
+.handCardBtnSelected {
+    transform: translateY(-26px) scale(1.08);
+}
+
+.handCardBtnDisabled {
+    cursor: default;
+}
+
+/* ---------- Drawer ---------- */
+.drawerBackdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.56);
+    z-index: 60;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.logDrawer {
+    width: min(360px, 92vw);
+    height: 100%;
+    background: #1b1410;
+    border-left: 1.5px solid rgba(217, 179, 114, 0.35);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.drawerHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.drawerTitle {
+    margin: 0;
+    font-size: 1rem;
+    color: #f7dba0;
+    font-weight: 800;
+}
+
+.logList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.logItem {
+    font-size: 0.84rem;
+    color: #f2e8d5;
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 3px solid #d4b278;
+    border-radius: 6px;
+    padding: 8px 10px;
+    line-height: 1.45;
+}
+
+/* ---------- Lobby & Game Over ---------- */
+.lobbyCard,
+.gameoverCard {
+    max-width: 660px;
+    margin: 22px auto;
+    background: radial-gradient(ellipse at 50% 0%, #1d7553 0%, #0b3626 100%);
+    border: 12px solid #593118;
+    box-shadow:
+        inset 0 0 0 1.5px rgba(242, 206, 134, 0.35),
+        0 24px 60px rgba(0, 0, 0, 0.68);
+    border-radius: 32px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.gameoverCard {
+    text-align: center;
+}
+
+.title {
+    margin: 0;
+    text-align: center;
+    font-size: 2.05rem;
+    font-weight: 900;
+    color: #f7dba0;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.gameoverTitle {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 900;
+    color: #fda4af;
+}
+
+.subtitle {
+    margin: 4px 0 0;
+    text-align: center;
+    color: #d6ede0;
+    font-size: 0.94rem;
+}
+
+.lobbyFan {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 10px 0 4px;
+}
+
+.lobbyFanCard:not(:first-child) {
+    margin-left: -14px;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.label {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #f7e6c4;
+}
+
+.input {
+    background: rgba(15, 23, 18, 0.72);
+    border: 1.5px solid rgba(242, 206, 134, 0.35);
+    color: #f8fafc;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 1rem;
+    outline: none;
+    font-family: inherit;
+}
+
+.input:focus {
+    border-color: #f5c96a;
+}
+
+.countRow {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.countBtn {
+    flex: 1;
+    min-width: 72px;
+    background: rgba(15, 23, 18, 0.65);
+    color: #e2e8f0;
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 9px 8px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.countBtnActive {
+    background: #e8c98a;
+    color: #1f140c;
+    border-color: #fef3c7;
+}
+
+.rulesBox {
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(242, 206, 134, 0.24);
+    border-radius: 14px;
+    padding: 12px 16px;
+}
+
+.rulesTitle {
+    margin: 0 0 6px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #f7dba0;
+}
+
+.rulesList {
+    margin: 0;
+    padding-left: 18px;
+    color: #e6dfd1;
+    font-size: 0.85rem;
+    line-height: 1.65;
+}
+
+.summaryGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+}
+
+.summaryRow {
+    background: rgba(15, 23, 18, 0.65);
+    border: 1px solid rgba(242, 206, 134, 0.2);
+    border-radius: 14px;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.summaryLoser {
+    border-color: #fb7185;
+    background: rgba(136, 19, 55, 0.42);
+}
+
+.summaryHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.summaryCards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+/* ---------- Responsive (Tablet / Mobile) ---------- */
+@media (max-width: 1080px) {
+
+    .tableFelt,
+    .tableFeltSix {
+        min-height: 360px;
+        border-radius: 36px;
+        border-width: 10px;
+        padding: 14px 10px 26px;
+        gap: 14px;
+    }
+
+    .tableFelt::before {
+        border-radius: 26px;
+    }
+
+    .opponentsLayer {
+        position: static;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .seat {
+        position: static;
+        transform: none !important;
+    }
+
+    .tableCenterSlot,
+    .tableCenterWithSides {
+        padding: 10px 8px 6px;
+    }
+
+    .myZone {
+        margin-top: 6px;
+    }
+}
+
+@media (max-width: 720px) {
+    .root {
+        padding: 8px;
+    }
+
+    .claimGrid {
+        grid-template-columns: repeat(4, auto);
+        gap: 8px;
+    }
+
+    .handArc {
+        flex-wrap: wrap;
+        gap: 8px;
+        min-height: 0;
+        padding-top: 10px;
+    }
+
+    .handCardSlot {
+        transform: none !important;
+        margin-left: 0 !important;
+    }
+
+    .lobbyFan {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .lobbyFanCard {
+        transform: none !important;
+        margin-left: 0 !important;
+    }
+}
+
+/* ---------- Multiplayer Room UI ---------- */
+.modeTabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.modeTab {
+    background: rgba(15, 23, 18, 0.65);
+    color: #e6dfd1;
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    padding: 9px 8px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+}
+
+.modeTab:hover {
+    border-color: rgba(242, 206, 134, 0.55);
+}
+
+.modeTabActive {
+    background: #e8c98a;
+    color: #1f140c;
+    border-color: #fef3c7;
+}
+
+.codeInput {
+    background: rgba(15, 23, 18, 0.78);
+    border: 2px solid rgba(242, 206, 134, 0.45);
+    color: #fef3c7;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 1.45rem;
+    font-weight: 900;
+    letter-spacing: 6px;
+    text-align: center;
+    text-transform: uppercase;
+    outline: none;
+    font-family: 'Consolas', 'Courier New', monospace;
+}
+
+.codeInput:focus {
+    border-color: #fbbf24;
+}
+
+.roomCodePanel {
+    background: rgba(0, 0, 0, 0.34);
+    border: 2px dashed rgba(242, 206, 134, 0.55);
+    border-radius: 16px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.roomCodeLabel {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #d6ede0;
+}
+
+.roomCodeValue {
+    font-size: 2.3rem;
+    font-weight: 900;
+    letter-spacing: 8px;
+    color: #f7dba0;
+    font-family: 'Consolas', 'Courier New', monospace;
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+    padding-left: 8px;
+}
+
+.copyRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+}
+
+.roomCodeBadge {
+    background: rgba(232, 201, 138, 0.2);
+    border: 1px solid rgba(242, 206, 134, 0.5);
+    color: #f7dba0;
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: 'Consolas', 'Courier New', monospace;
+}
+
+.memberList {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.memberRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: rgba(15, 23, 18, 0.65);
+    border: 1px solid rgba(242, 206, 134, 0.24);
+    border-radius: 12px;
+    padding: 9px 12px;
+}
+
+.memberNameWrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-weight: 800;
+    font-size: 0.92rem;
+    color: #f7ebd1;
+}
+
+.memberBadgeHost,
+.memberBadgeBot,
+.memberBadgeYou {
+    font-size: 0.68rem;
+    font-weight: 900;
+    padding: 2px 7px;
+    border-radius: 999px;
+}
+
+.memberBadgeHost {
+    background: #f59e0b;
+    color: #1f140c;
+}
+
+.memberBadgeBot {
+    background: rgba(56, 189, 248, 0.24);
+    color: #bae6fd;
+}
+
+.memberBadgeYou {
+    background: rgba(52, 211, 153, 0.24);
+    color: #a7f3d0;
+}
+
+.kickBtn {
+    background: rgba(244, 63, 94, 0.2);
+    color: #fecdd3;
+    border: 1px solid rgba(251, 113, 133, 0.45);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.kickBtn:hover {
+    background: rgba(244, 63, 94, 0.36);
+}
+
+.errorBanner {
+    background: rgba(190, 18, 60, 0.35);
+    border: 1px solid #fb7185;
+    color: #ffe4e6;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.infoBanner {
+    background: rgba(16, 185, 129, 0.25);
+    border: 1px solid #6ee7b7;
+    color: #d1fae5;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.waitingHint {
+    margin: 0;
+    font-size: 0.79rem;
+    color: #d6ede0;
+    text-align: center;
+    opacity: 0.88;
+}
+
+@media (max-width: 560px) {
+    .modeTabs {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Cartoon Avatar Picker & Icon Alignment ---------- */
+.avatarGrid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.avatarOption {
+    background: rgba(15, 23, 18, 0.55);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 5px 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    color: #dfd4be;
+    font-size: 0.65rem;
+    font-weight: 700;
+    font-family: inherit;
+    transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.avatarOption:hover {
+    transform: translateY(-2px);
+    border-color: rgba(242, 206, 134, 0.55);
+}
+
+.avatarOptionActive {
+    border-color: #fbbf24;
+    background: rgba(245, 158, 11, 0.24);
+    color: #fef3c7;
+}
+
+.statusDot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.statusDotActive {
+    background: #fbbf24;
+    box-shadow: 0 0 8px rgba(251, 191, 36, 0.9);
+}
+
+.statusDotIdle {
+    background: #34d399;
+}
+
+/* จัดไอคอนคู่กับข้อความให้กึ่งกลางเท่ากันทุกปุ่ม */
+.gameLogo,
+.topBtn,
+.roomCodeBadge,
+.modeTab,
+.primaryBtn,
+.secondaryBtn,
+.woodBtn,
+.decisionTitle,
+.memberBadgeHost,
+.memberBadgeBot,
+.memberBadgeYou,
+.kickBtn,
+.plaqueName,
+.tickerText,
+.stepItem {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.tickerText {
+    justify-content: flex-start;
+    max-width: 100%;
+}
+
+.namePlaque {
+    padding: 3px 10px 3px 4px;
+}
+
+.myInfoPlaque {
+    padding: 3px 14px 3px 5px;
+}
+
+.summaryNameRow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.resultTagLoser,
+.resultTagSafe {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.7rem;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.resultTagLoser {
+    background: rgba(244, 63, 94, 0.28);
+    color: #fecdd3;
+    border: 1px solid rgba(251, 113, 133, 0.5);
+}
+
+.resultTagSafe {
+    background: rgba(52, 211, 153, 0.24);
+    color: #bbf7d0;
+    border: 1px solid rgba(110, 231, 183, 0.45);
+}
+
+@media (max-width: 600px) {
+    .avatarGrid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* ---------- Minimal Square Ghost Avatars & Turn Starburst ---------- */
+.avatarWrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: visible;
+}
+
+.avatarWrapTurn {
+    z-index: 4;
+}
+
+.avatarSquare {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 15%;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.38);
+}
+
+.avatarWrapTurn .avatarSquare {
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.42);
+}
+
+.turnBurstSvg {
+    position: absolute;
+    left: -39.3%;
+    top: -39.3%;
+    width: 178.6%;
+    height: 178.6%;
+    z-index: 0;
+    pointer-events: none;
+    filter: drop-shadow(0 0 8px rgba(240, 196, 60, 0.55));
+    animation: turnBurstPulse 1.55s ease-in-out infinite;
+    transform-origin: center center;
+}
+
+@keyframes turnBurstPulse {
+
+    0%,
+    100% {
+        transform: scale(0.96) rotate(0deg);
+    }
+
+    50% {
+        transform: scale(1.06) rotate(4deg);
+    }
+}
+
+.seat {
+    overflow: visible;
+}
+
+.seatTurn {
+    z-index: 12;
+}
+
+.seatTopRow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 8px;
+    overflow: visible;
+}
+
+.namePlaque {
+    padding: 4px 10px;
+}
+
+.myTopRow {
+    position: relative;
+    z-index: 5;
+    overflow: visible;
+}
+
+.myIdentityWrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    overflow: visible;
+}
+
+.myInfoPlaque {
+    padding: 6px 14px;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.myInfoPlaqueTurn {
+    border-color: #f0c43c;
+    box-shadow: 0 0 14px rgba(240, 196, 60, 0.42);
+}
+
+.myTurnTag {
+    background: #f0c43c;
+    color: #1f140c;
+    font-size: 0.72rem;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.avatarOption {
+    padding: 7px 4px 6px;
+    gap: 5px;
+}
+
+.memberRow {
+    padding: 10px 14px;
+}
+
+.memberNameWrap {
+    gap: 11px;
+}
+
+/* ---------- Spacing & Layout for 4–6 Players ---------- */
+.container {
+    max-width: 1360px;
+}
+
+.tableStage {
+    margin-top: 18px;
+}
+
+.tableFelt {
+    min-height: 780px;
+    padding: 200px 28px 28px;
+}
+
+.tableFeltSix {
+    min-height: 900px;
+    padding-top: 205px;
+}
+
+/* ที่นั่งทั่วไป */
+.seat {
+    padding: 10px 14px;
+    min-width: 158px;
+}
+
+.seatTopRow {
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.tableFeltSix .seat {
+    padding: 8px 12px;
+    min-width: 148px;
+}
+
+.tableFeltSix .seatTopRow {
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+/* พัดไพ่หน้าตักคู่แข่งซ้อนกันเล็กน้อยกันที่นั่งบานชนกัน */
+.opponentCardsRow {
+    gap: 10px;
+}
+
+.oppFaceUpFan {
+    display: inline-flex;
+    align-items: center;
+    padding-left: 4px;
+}
+
+.oppFaceUpCard {
+    position: relative;
+    transition: transform 0.15s ease;
+}
+
+.oppFaceUpCard+.oppFaceUpCard {
+    margin-left: -14px;
+}
+
+.tableFeltSix .oppFaceUpCard+.oppFaceUpCard {
+    margin-left: -18px;
+}
+
+.oppFaceUpCard:hover {
+    z-index: 6;
+}
+
+/* พิกัดที่นั่ง 2–6 คน (รีเซ็ตทิศทางครบกันชนกับค่าเก่า) */
+.posTop {
+    top: 22px;
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+}
+
+.posTopLeft {
+    top: 24px;
+    bottom: auto;
+    left: 26%;
+    right: auto;
+    transform: translateX(-50%);
+}
+
+.posTopRight {
+    top: 24px;
+    bottom: auto;
+    left: 74%;
+    right: auto;
+    transform: translateX(-50%);
+}
+
+.posMidLeft {
+    top: 44%;
+    bottom: auto;
+    left: 20px;
+    right: auto;
+    transform: translateY(-50%);
+}
+
+.posMidRight {
+    top: 44%;
+    bottom: auto;
+    left: auto;
+    right: 20px;
+    transform: translateY(-50%);
+}
+
+/* โต๊ะ 6 คน (คู่แข่ง 5 คน) — เว้นระยะทั้งแนวนอนและแนวตั้ง */
+.posUpperLeft {
+    top: 148px;
+    bottom: auto;
+    left: 28px;
+    right: auto;
+    transform: none;
+}
+
+.posUpperRight {
+    top: 148px;
+    bottom: auto;
+    left: auto;
+    right: 28px;
+    transform: none;
+}
+
+.posLowerLeft {
+    top: 392px;
+    bottom: auto;
+    left: 18px;
+    right: auto;
+    transform: none;
+}
+
+.posLowerRight {
+    top: 392px;
+    bottom: auto;
+    left: auto;
+    right: 18px;
+    transform: none;
+}
+
+/* กันพื้นที่กลางโต๊ะล้นไปทับที่นั่งด้านข้าง */
+.tableCenterSlot {
+    position: relative;
+    z-index: 2;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.tableCenterWithSides {
+    width: 100%;
+    max-width: min(560px, calc(100% - 460px));
+}
+
+/* เว้นระยะรายชื่อผู้เล่นในหน้าห้องรอ */
+.memberList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.memberRow {
+    padding: 12px 16px;
+}
+
+/* หน้าจอโน้ตบุ๊กขนาดกลาง */
+@media (max-width: 1180px) {
+    .tableFeltSix {
+        min-height: 920px;
+    }
+
+    .posUpperLeft {
+        left: 14px;
+        top: 152px;
+    }
+
+    .posUpperRight {
+        right: 14px;
+        top: 152px;
+    }
+
+    .posLowerLeft {
+        left: 12px;
+        top: 400px;
+    }
+
+    .posLowerRight {
+        right: 12px;
+        top: 400px;
+    }
+}
+
+/* แท็บเล็ต / มือถือ — เรียงแถวบนแบบห่อบรรทัดไม่ซ้อนกัน */
+@media (max-width: 860px) {
+
+    .tableFelt,
+    .tableFeltSix {
+        min-height: auto;
+        padding: 24px 16px 20px;
+        gap: 20px;
+    }
+
+    .opponentsLayer {
+        position: static;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 22px 18px;
+        pointer-events: auto;
+    }
+
+    .posTop,
+    .posTopLeft,
+    .posTopRight,
+    .posMidLeft,
+    .posMidRight,
+    .posUpperLeft,
+    .posUpperRight,
+    .posLowerLeft,
+    .posLowerRight {
+        position: static;
+        top: auto;
+        bottom: auto;
+        left: auto;
+        right: auto;
+        transform: none;
+    }
+
+    .tableCenterWithSides {
+        max-width: 100%;
+    }
+}
+
+/* ---------- Redesigned Split-Tabletop Lobby & Waiting Room ---------- */
+.lobbyRoot {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 24px;
+    box-sizing: border-box;
+    background-color: #181615;
+    background-image:
+        radial-gradient(circle at 18% 22%, rgba(240, 196, 60, 0.12), transparent 44%),
+        radial-gradient(circle at 82% 78%, rgba(212, 130, 161, 0.09), transparent 42%),
+        radial-gradient(rgba(248, 241, 225, 0.075) 1.2px, transparent 1.2px);
+    background-size: 100% 100%, 100% 100%, 22px 22px;
+    color: #f8f1e1;
+}
+
+.lobbyRoot * {
+    box-sizing: border-box;
+}
+
+.lobbyShell {
+    width: 100%;
+    max-width: 1060px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+    gap: 40px;
+    align-items: center;
+}
+
+/* ฝั่งซ้าย: โชว์ชื่อเกม + ไพ่ 2×4 */
+.lobbyHero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    min-width: 0;
+}
+
+.heroHeader {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.heroBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #f0c43c;
+    color: #181615;
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    border: 2px solid #100e0d;
+    box-shadow: 3px 3px 0 #0b0a09;
+    transform: rotate(-1.5deg);
+}
+
+.heroTitle {
+    margin: 4px 0 0;
+    font-size: clamp(2.25rem, 4.1vw, 3.35rem);
+    font-weight: 900;
+    line-height: 1.08;
+    color: #fbf4e4;
+    text-shadow:
+        3px 3px 0 #8a5b18,
+        6px 6px 0 rgba(0, 0, 0, 0.55);
+}
+
+.heroSubtitle {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: rgba(248, 241, 225, 0.74);
+}
+
+.heroCardGrid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px 12px;
+    padding: 16px;
+    border-radius: 20px;
+    background: rgba(255, 248, 230, 0.035);
+    border: 2px dashed rgba(248, 241, 225, 0.16);
+}
+
+.heroCardSlot {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+    transition: transform 0.18s ease, filter 0.18s ease;
+    position: relative;
+}
+
+.heroCardSlot:hover {
+    transform: translateY(-6px) scale(1.08) rotate(0deg) !important;
+    z-index: 6;
+    filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.45));
+}
+
+.heroMiniRules {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.heroRuleChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    background: #23201d;
+    border: 1.5px solid #3c362e;
+    color: rgba(248, 241, 225, 0.86);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.heroRuleNum {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #f0c43c;
+    color: #181615;
+    font-size: 0.7rem;
+    font-weight: 900;
+}
+
+/* ฝั่งขวา: แผงควบคุม */
+.lobbyPanel {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 26px 24px;
+    border-radius: 24px;
+    background: #221f1c;
+    border: 2.5px solid #443d34;
+    box-shadow: 10px 10px 0 #0d0b0a;
+    min-width: 0;
+}
+
+.panelTabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    padding: 5px;
+    border-radius: 14px;
+    background: #161412;
+    border: 2px solid #332d27;
+}
+
+.panelTab {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: rgba(248, 241, 225, 0.68);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 10px 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    white-space: nowrap;
+}
+
+.panelTab:hover {
+    color: #fbf4e4;
+}
+
+.panelTabActive {
+    background: #f8f1e1;
+    color: #181615;
+    font-weight: 900;
+    box-shadow: 0 3px 0 #bfb399;
+}
+
+.panelField {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.panelLabelRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.panelLabel {
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: rgba(248, 241, 225, 0.9);
+}
+
+.panelLabelHint {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: rgba(248, 241, 225, 0.48);
+}
+
+.panelInput {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 2px solid #3b352e;
+    background: #161412;
+    color: #fbf4e4;
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: 700;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.panelInput::placeholder {
+    color: rgba(248, 241, 225, 0.35);
+}
+
+.panelInput:focus {
+    border-color: #f0c43c;
+    box-shadow: 0 0 0 3px rgba(240, 196, 60, 0.22);
+}
+
+.panelCodeInput {
+    width: 100%;
+    padding: 16px 14px;
+    border-radius: 14px;
+    border: 2.5px dashed #5d5345;
+    background: #161412;
+    color: #f0c43c;
+    font-family: inherit;
+    font-size: 1.65rem;
+    font-weight: 900;
+    letter-spacing: 0.26em;
+    text-align: center;
+    text-transform: uppercase;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.panelCodeInput::placeholder {
+    color: rgba(248, 241, 225, 0.25);
+    letter-spacing: 0.12em;
+    font-size: 1.05rem;
+}
+
+.panelCodeInput:focus {
+    border-style: solid;
+    border-color: #f0c43c;
+    box-shadow: 0 0 0 3px rgba(240, 196, 60, 0.22);
+}
+
+/* กริดตัวละครโปรไฟล์ 4×2 */
+.panelAvatarGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.panelAvatarTile {
+    appearance: none;
+    border: 2px solid #353029;
+    border-radius: 14px;
+    background: #181614;
+    color: rgba(248, 241, 225, 0.72);
+    padding: 9px 4px 7px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.panelAvatarTile:hover {
+    border-color: #6b5f4f;
+    transform: translateY(-2px);
+}
+
+.panelAvatarTileActive {
+    border-color: #f0c43c;
+    background: #2f2814;
+    color: #f0c43c;
+    box-shadow: 0 3px 0 #a37812;
+    transform: translateY(-2px);
+}
+
+/* เลือกจำนวนผู้เล่น 2–6 คน */
+.panelCountGrid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.panelCountChip {
+    appearance: none;
+    border: 2px solid #3b352e;
+    border-radius: 11px;
+    background: #161412;
+    color: rgba(248, 241, 225, 0.8);
+    padding: 10px 4px;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.1s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.panelCountChip:hover {
+    border-color: #6b5f4f;
+}
+
+.panelCountChipActive {
+    border-color: #100e0d;
+    background: #f0c43c;
+    color: #181615;
+    box-shadow: 0 3px 0 #9e7310;
+    transform: translateY(-1px);
+}
+
+/* กล่องคำอธิบายสั้นในแท็บสร้างห้อง */
+.panelRulesCard {
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: #181614;
+    border: 2px solid #353029;
+}
+
+.panelRulesTitle {
+    margin: 0 0 8px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: #f0c43c;
+}
+
+.panelRulesList {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: rgba(248, 241, 225, 0.78);
+}
+
+/* ปุ่มกดสไตล์ 3D นูน */
+.panelCtaBtn {
+    appearance: none;
+    width: 100%;
+    border: 2.5px solid #100e0d;
+    border-radius: 14px;
+    background: #f0c43c;
+    color: #181615;
+    padding: 14px 18px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 900;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 5px 0 #9e7310;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.12s ease;
+}
+
+.panelCtaBtn:hover:not(:disabled) {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 0 #9e7310;
+}
+
+.panelCtaBtn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #9e7310;
+}
+
+.panelCtaBtn:disabled {
+    opacity: 0.52;
+    cursor: not-allowed;
+    box-shadow: 0 3px 0 #5b4818;
+}
+
+.panelSubBtn {
+    appearance: none;
+    border: 2px solid #4a4238;
+    border-radius: 14px;
+    background: #2c2823;
+    color: #f8f1e1;
+    padding: 12px 16px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    box-shadow: 0 4px 0 #141210;
+    transition: transform 0.1s ease, border-color 0.12s ease;
+}
+
+.panelSubBtn:hover:not(:disabled) {
+    border-color: #6d6152;
+}
+
+.panelSubBtn:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #141210;
+}
+
+.panelSubBtn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.panelError {
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(220, 76, 62, 0.18);
+    border: 1.5px solid #e06154;
+    color: #ffd5d0;
+    font-size: 0.84rem;
+    font-weight: 700;
+}
+
+.panelNotice {
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(240, 196, 60, 0.14);
+    border: 1.5px solid #f0c43c;
+    color: #fde9a6;
+    font-size: 0.84rem;
+    font-weight: 700;
+}
+
+/* หน้าห้องรอผู้เล่น (Waiting Room) */
+.waitTicket {
+    width: 100%;
+    padding: 20px 22px;
+    border-radius: 20px;
+    background: #f8f1e1;
+    color: #181615;
+    border: 2.5px solid #100e0d;
+    box-shadow: 8px 8px 0 #0b0a09;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.waitTicketInner {
+    width: 100%;
+    padding: 14px 12px;
+    border-radius: 14px;
+    border: 2px dashed rgba(24, 22, 21, 0.28);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.waitTicketLabel {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: rgba(24, 22, 21, 0.62);
+}
+
+.waitCodeText {
+    font-size: clamp(2rem, 4vw, 2.85rem);
+    font-weight: 900;
+    letter-spacing: 0.24em;
+    padding-left: 0.24em;
+    color: #181615;
+    line-height: 1.1;
+}
+
+.waitCopyRow {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.waitCopyBtn {
+    appearance: none;
+    border: 2px solid #181615;
+    border-radius: 10px;
+    background: #f0c43c;
+    color: #181615;
+    padding: 8px 13px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 3px 0 #181615;
+}
+
+.waitCopyBtnAlt {
+    background: #ffffff;
+}
+
+.waitCopyBtn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #181615;
+}
+
+.waitAvatarBox {
+    width: 100%;
+    padding: 16px;
+    border-radius: 18px;
+    background: #221f1c;
+    border: 2px solid #3c362e;
+}
+
+.waitMemberList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.waitMemberItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: #181614;
+    border: 2px solid #353029;
+}
+
+.waitMemberLeft {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 0.94rem;
+    color: #fbf4e4;
+    flex-wrap: wrap;
+}
+
+.waitEmptySlot {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 2px dashed rgba(248, 241, 225, 0.16);
+    color: rgba(248, 241, 225, 0.34);
+    font-size: 0.84rem;
+    font-weight: 700;
+}
+
+.waitEmptyDot {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 2px dashed rgba(248, 241, 225, 0.18);
+    flex-shrink: 0;
+}
+
+.waitActions {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px;
+}
+
+.waitFooter {
+    display: flex;
+    justify-content: center;
+}
+
+/* แท็บเล็ต / มือถือ */
+@media (max-width: 900px) {
+    .lobbyRoot {
+        padding: 24px 16px;
+        align-items: flex-start;
+    }
+
+    .lobbyShell {
+        max-width: 520px;
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .lobbyHero {
+        align-items: center;
+        text-align: center;
+    }
+
+    .heroHeader {
+        align-items: center;
+    }
+
+    .heroMiniRules {
+        justify-content: center;
+    }
+
+    .lobbyPanel {
+        padding: 20px 18px;
+        box-shadow: 6px 6px 0 #0d0b0a;
+    }
+
+    .heroCardGrid {
+        gap: 10px 8px;
+        padding: 12px 10px;
+    }
+}
+
+@media (max-width: 440px) {
+    .panelTab {
+        font-size: 0.74rem;
+        padding: 9px 4px;
+    }
+
+    .waitActions {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Fix: Center Panel Width & Hand Overlap ---------- */
+.tableFelt {
+    padding: 185px 28px 28px;
+    padding-inline: 28px;
+}
+
+.tableFeltSix {
+    padding-top: 195px;
+}
+
+.tableCenterSlot {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 580px;
+    min-width: 0;
+    padding: 0;
+    padding-inline: 0;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.tableCenterWithSides {
+    width: 100%;
+    max-width: min(580px, calc(100% - 440px));
+    padding: 0;
+    padding-inline: 0;
+}
+
+.stepper {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.stepItem {
+    white-space: nowrap;
+}
+
+.claimPanel {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.quickTargets {
+    width: auto;
+    max-width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 8px;
+    padding: 8px 14px;
+}
+
+.quickTargetBtn {
+    white-space: nowrap;
+}
+
+.buttonRow {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.woodBtn {
+    width: auto;
+    white-space: nowrap;
+    padding-left: 22px;
+    padding-right: 22px;
+}
+
+/* กันไพ่ที่เลือกในมือเด้งขึ้นไปบังแถบชื่อและป้ายตาของคุณ */
+.myTopRow {
+    margin-bottom: 26px;
+}
+
+@media (max-width: 860px) {
+
+    .tableFelt,
+    .tableFeltSix {
+        padding: 24px 16px 20px;
+        padding-inline: 16px;
+    }
+
+    .tableCenterWithSides {
+        max-width: 100%;
+    }
+
+    .woodBtn {
+        white-space: normal;
+    }
+}
