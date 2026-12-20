@@ -67,12 +67,12 @@ function getRoomMap(): Map<string, RoomRecord> {
     }
     const map = globalForRooms.__kakerlakenRooms;
     const now = Date.now();
-    for (const [code, room] of map.entries()) {
+    map.forEach((room, code) => {
         if (now - room.lastActivityAt > ROOM_TTL_MS) {
             if (room.botTimer) clearTimeout(room.botTimer);
             map.delete(code);
         }
-    }
+    });
     return map;
 }
 
